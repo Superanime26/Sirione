@@ -1,0 +1,86 @@
+from typing import Optional
+from pydantic import BaseModel
+
+class Invoice(BaseModel):
+    InvoiceID: Optional[str]
+    VendorID: Optional[str]
+    VendorName: Optional[str]
+    ContractID: Optional[str]
+    InvoiceDate: Optional[str]
+    DueDate: Optional[str]
+    Currency: Optional[str]
+    TotalAmount: Optional[float]
+    RiskLevel: Optional[str]
+    FlaggedForReview: Optional[bool]
+    PotentialSavings: Optional[float]
+    Status: Optional[str]
+    OverdueForApproval: Optional[bool]
+    Notes: Optional[str]
+
+class InvoiceLineItem(BaseModel):
+    InvoiceID: Optional[str]
+    LineItemID: Optional[str]
+    Description: Optional[str]
+    ServiceCategory: Optional[str]
+    BillingPeriodStart: Optional[str]
+    BillingPeriodEnd: Optional[str]
+    Quantity: Optional[float]
+    UnitOfMeasure: Optional[str]
+    BilledUnitPrice: Optional[float]
+    BilledAmount: Optional[float]
+    ContractUnitPrice: Optional[float]
+    MaxAllowedUnitPrice: Optional[float]
+    PriceVariancePercent: Optional[float]
+    LineRiskLevel: Optional[str]
+    DiscrepancyType: Optional[str]
+    RelatedClauseRef: Optional[str]
+
+class Vendor(BaseModel):
+    VendorID: Optional[str]
+    VendorName: Optional[str]
+    Region: Optional[str]
+    Category: Optional[str]
+    CriticalityTier: Optional[str]
+
+class Contract(BaseModel):
+    ContractID: Optional[str]
+    ContractName: Optional[str]
+    VendorID: Optional[str]
+    StartDate: Optional[str]
+    EndDate: Optional[str]
+    AutoRenew: Optional[bool]
+    ContractType: Optional[str]
+    TotalContractValue: Optional[float]
+    Status: Optional[str]
+    StorageLocationURL: Optional[str]
+
+class PricingTerm(BaseModel):
+    ContractID: Optional[str]
+    PricingTermID: Optional[str]
+    ServiceCategory: Optional[str]
+    UnitOfMeasure: Optional[str]
+    BaseUnitPrice: Optional[float]
+    UpliftCapPercent: Optional[float]
+    DiscountType: Optional[str]
+    DiscountRule: Optional[str]
+    Currency: Optional[str]
+    ClauseReference: Optional[str]
+
+class SLATerm(BaseModel):
+    ContractID: Optional[str]
+    SLAID: Optional[str]
+    MetricName: Optional[str]
+    MetricTarget: Optional[float]
+    MetricUnit: Optional[str]
+    MeasurementWindow: Optional[str]
+    CreditRule: Optional[str]
+    ClauseReference: Optional[str]
+
+class SLAPerformance(BaseModel):
+    ContractID: Optional[str]
+    SLAID: Optional[str]
+    PeriodStart: Optional[str]
+    PeriodEnd: Optional[str]
+    ActualMetricValue: Optional[float]
+    Breached: Optional[bool]
+    CalculatedCreditAmt: Optional[float]
